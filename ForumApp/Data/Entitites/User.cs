@@ -17,5 +17,7 @@ namespace ForumApp.Data.Entitites
 
 		[MaxLength(100)]
 		public string Email { get; set; }
+
+		public ICollection<Post> Posts { get; set; } = new List<Post>();
 	}
 }

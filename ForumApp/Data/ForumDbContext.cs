@@ -12,19 +12,20 @@ namespace ForumApp.Data
 	{
 		public ForumDbContext()
 		{
-			
+
 		}
 
 		public ForumDbContext(DbContextOptions<ForumDbContext> options)
 		{
-			 
+
 		}
 
 		public DbSet<User> Users { get; set; }
 		public DbSet<Post> Posts { get; set; }
-		protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+		protected override void OnConfiguring(
+			DbContextOptionsBuilder optionsBuilder)
 		{
-			if(optionsBuilder.IsConfigured == false)
+			if (optionsBuilder.IsConfigured == false)
 			{
 				var config = new ConfigurationBuilder()
 				.SetBasePath(Environment.CurrentDirectory)
@@ -37,6 +38,14 @@ namespace ForumApp.Data
 
 				optionsBuilder.UseSqlServer(connectionString);
 			}
+		}
+
+		protected override void OnModelCreating(ModelBuilder modelBuilder)
+		{
+			modelBuilder.Entity<User>().HasMany(u => u.Posts)
+				.WithOne(p => p.Author);
+
+			base.OnModelCreating(modelBuilder);
 		}
 	}
 }
